@@ -133,4 +133,3 @@ jobs:
           echo "Docker Compose: Running"
           echo "Secrets & Artifacts: Configured"
           echo "Application Tests: Passed"
-EOF

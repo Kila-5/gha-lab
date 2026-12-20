@@ -38,18 +38,18 @@ jobs:
       - name: Deploy with Docker Compose
         run: |
           echo "Starting application stack..."
-          sudo docker compose up -d --build
+          docker compose up -d --build
           echo "Waiting for services..."
           sleep 15
-          sudo docker compose ps
+          docker compose ps
 
       - name: Verify containers are running
         run: |
-          if sudo docker compose ps | grep -q "Up"; then
+          if docker compose ps | grep -q "Up"; then
             echo "All containers are running"
           else
             echo "Some containers failed to start"
-            sudo docker compose logs
+            docker compose logs
             exit 1
           fi
 
@@ -74,7 +74,7 @@ jobs:
           fi
 
           echo "2. Testing data consistency..."
-          DB_COUNT=$(sudo docker compose exec -T db psql -U ${{ secrets.DB_USER }} -d ${{ secrets.DB_NAME }} -t -c "SELECT COUNT(*) FROM items;" | tr -d ' ' || echo "0")
+          DB_COUNT=$(docker compose exec -T db psql -U ${{ secrets.DB_USER }} -d ${{ secrets.DB_NAME }} -t -c "SELECT COUNT(*) FROM items;" | tr -d ' ' || echo "0")
           WEB_COUNT=$(curl -s http://localhost:${{ secrets.APP_PORT }}/api/items/count | tr -d ' ')
 
           echo "Database count: $DB_COUNT"
@@ -109,9 +109,9 @@ jobs:
       - name: Save Docker logs
         if: always()
         run: |
-          sudo docker compose logs > deployment-logs.txt || true
-          sudo docker images > docker-images.txt || true
-          sudo docker ps -a > docker-ps.txt || true
+          docker compose logs > deployment-logs.txt || true
+          docker images > docker-images.txt || true
+          docker ps -a > docker-ps.txt || true
 
       - name: Upload artifacts
         uses: actions/upload-artifact@v4

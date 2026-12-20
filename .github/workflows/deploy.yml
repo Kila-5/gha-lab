@@ -75,7 +75,7 @@ jobs:
 
           echo "2. Testing data consistency..."
           DB_COUNT=$(docker compose exec -T db psql -U ${{ secrets.DB_USER }} -d ${{ secrets.DB_NAME }} -t -c "SELECT COUNT(*) FROM items;" | tr -d ' ' || echo "0")
-          WEB_COUNT=$(curl -s http://localhost:${{ secrets.APP_PORT }}/api/items/count | tr -d ' ')
+          WEB_COUNT=$(curl -s http://localhost:${{ secrets.APP_PORT }}/api/items/count | sed -E 's/.*"count":([0-9]+).*/\1/')          
 
           echo "Database count: $DB_COUNT"
           echo "Web API count: $WEB_COUNT"
